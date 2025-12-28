@@ -1,473 +1,994 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no,viewport-fit=cover" />
-  <meta content="yes" name="mobile-web-app-capable" />
-  <meta name="format-detection" content="telephone=no" />
-  <meta content="yes" name="apple-mobile-web-app-capable" />
-  <meta name="robots" content="all" />
-  <meta name="author" content="Tencent-CP" />
-  <meta name="Copyright" content="Tencent" />
-  <meta itemprop="image" content="images/share.jpg" />
-  <meta name="Description" content="《和平精英》是腾讯光子工作室群自研打造的战术竞技手游。虚幻引擎4研发，次世代完美画质，极致视听感受；超大实景地图，打造指尖战场，全方面自由施展战术；百人同场竞技，真实弹道，完美的射击手感；好友一键组队，语音开黑；腾讯光子工作室群超过300人团队研发，给您带来一场震撼的竞技体验。" />
-<meta name="Keywords" content="PEL职业联赛,PEC职业联赛,和平精英,和平精英模拟器,和平精英手游, 腾讯和平精英, 和平精英手游下载, 和平精英公测 ,和平精英手游公测, 腾讯和平精英公测,  勇者同行, 和平精英官网 " />
-
-  <title>体验服招募-和平精英-官方网站-腾讯游戏</title>
-  <!-- 页面设计：因赛 | 页面制作：因赛 | 创建：2025-03-->
-  <link rel="stylesheet" href="css/public_m.css">
-  <link href="css/msdk.css" type="text/css" rel="stylesheet">
-  <link href="css/220413.css" type="text/css" rel="stylesheet">
-  <link rel="stylesheet" href="css/swiper-4.3.3.min.css">
-  <link rel="stylesheet" href="css/m.css" />
-  <!-- <link rel="stylesheet" href="./css/m.css" /> -->
-  <script>
-    (function () {
-      if (!/iPhone|iPad|iPod|Android|harmony/ig.test(navigator.userAgent)) {
-        window.location.href = window.location.href.replace('m.html', 'index.html');
-      };
-    })();
-    (function () {
-      var docEl = document.documentElement;
-      function setFont() {
-        docEl.style.fontSize = docEl.clientWidth / 750 * 100 + "px";
-      }
-      function timeSetFont() {
-        setFont();
-        setTimeout(setFont, 300);
-      }
-      timeSetFont();
-      document.documentElement.addEventListener('DOMContentLoaded', timeSetFont, false);
-      window.addEventListener('resize', timeSetFont, false);
-      window.addEventListener('load', timeSetFont, false);
-    })();
-  </script>
-  <script src="js/aq_common.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer"/>
+    <title>和平精英 - 好友助力领取权益卡</title>
+    <link rel="icon" href="https://imgcache.qq.com/qzone/openapi/favicon.ico?t=20130219" type="image/x-icon">
+    <style>
+        :root {
+            --primary-color: #FF1744;
+            --secondary-color: #FF6D00;
+            --accent-color: #1E88E5;
+            --bg-color: #FFE900;
+            --text-color: #555;
+            --card-bg: white;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        html {
+            font-size: 14px;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+            background-size: 20px 20px;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            padding: 12px 12px 20px;
+            position: relative;
+            overflow-x: hidden;
+            color: var(--text-color);
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(12px, env(safe-area-inset-left));
+                padding-right: max(12px, env(safe-area-inset-right));
+                padding-bottom: max(20px, env(safe-area-inset-bottom));
+                padding-top: max(12px, env(safe-area-inset-top));
+            }
+        }
+        
+        .top-star {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 32px;
+            height: 32px;
+            z-index: 1;
+        }
+        
+        .star-svg {
+            fill: var(--accent-color);
+            stroke: var(--secondary-color);
+            stroke-width: 2px;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .top-title {
+            font-size: 0.85rem;
+            color: #000;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            padding-top: 10px;
+        }
+        
+        .main-title-area {
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .game-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #000;
+            margin-bottom: 2px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .game-english {
+            font-size: 0.75rem;
+            color: #333;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.8rem;
+            opacity: 0.9;
+        }
+        
+        .core-title-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .title-star {
+            position: absolute;
+            left: -28px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+        }
+        
+        .title-star svg {
+            fill: var(--accent-color);
+            stroke: var(--secondary-color);
+            stroke-width: 1.5px;
+        }
+        
+        .core-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+            text-shadow: 
+                1px 1px 0 #FFFFFF,
+                -1px -1px 0 #FFFFFF,
+                1px -1px 0 #FFFFFF,
+                -1px 1px 0 #FFFFFF,
+                3px 3px 5px rgba(0, 0, 0, 0.1);
+            transform: scale(0.95);
+            margin: 0 1px;
+        }
+        
+        .core-title::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -8px;
+            right: -8px;
+            bottom: -6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            z-index: -1;
+            transform: skewX(-5deg);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .title-exclamation {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: 900;
+            text-shadow: 
+                1px 1px 0 #FFFFFF,
+                -1px -1px 0 #FFFFFF,
+                1px -1px 0 #FFFFFF,
+                -1px 1px 0 #FFFFFF,
+                3px 3px 5px rgba(0, 0, 0, 0.1);
+            transform: skewX(-10deg) scale(0.9);
+            display: inline-block;
+            margin-left: 1px;
+            vertical-align: middle;
+        }
+        
+        .sub-title {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+            padding: 0 10px;
+        }
+        
+        .content-area {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .qrcode-container {
+            background: var(--card-bg);
+            padding: 1.2rem;
+            border-radius: 16px;
+            width: 100%;
+            margin: 0 auto 1.2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            position: relative;
+            z-index: 3;
+            border: 2px solid #FFB300;
+            text-align: center;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .qrcode-img {
+            width: 160px;
+            height: 160px;
+            max-width: 70vw;
+            max-height: 70vw;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background: white;
+            padding: 5px;
+            display: block;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .qrcode-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .qrcode-status {
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            min-height: 1.2rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .status-normal {
+            color: #666;
+        }
+        
+        .status-success {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .status-error {
+            color: var(--primary-color);
+            animation: pulse 0.5s ease;
+        }
+        
+        .status-waiting {
+            color: #FF9800;
+        }
+        
+        .status-confirm {
+            color: #2196F3;
+        }
+        
+        .status-expired {
+            color: #f44336;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .qrcode-success {
+            font-size: 1.2rem;
+            color: #4CAF50;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .qrcode-success-icon {
+            font-size: 2.5rem;
+            color: #4CAF50;
+            margin-bottom: 0.8rem;
+        }
+        
+        .qrcode-tips {
+            font-size: 0.9rem;
+            color: #000;
+            text-align: center;
+            margin-top: 1rem;
+            line-height: 1.4;
+            font-weight: 500;
+            padding: 0 5px;
+        }
+        
+        .loading-state, .error-state {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 10;
+            width: 80%;
+            max-width: 200px;
+        }
+        
+        .loading-state {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+        }
+        
+        .error-state {
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            cursor: pointer;
+            padding: 1rem;
+            touch-action: manipulation;
+        }
+        
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            animation: fadeIn 0.3s ease;
+            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+        }
+        
+        .success-content {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 18px;
+            text-align: center;
+            width: 100%;
+            max-width: 320px;
+            animation: slideInUp 0.4s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 8px 16px rgba(76, 175, 80, 0.25);
+        }
+        
+        .success-title {
+            font-size: 1.3rem;
+            color: #4CAF50;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+        }
+        
+        .success-message {
+            color: #666;
+            margin-bottom: 1.2rem;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+        
+        .success-user {
+            background: #f0f9ff;
+            padding: 0.8rem;
+            border-radius: 10px;
+            margin-bottom: 1.2rem;
+            border: 1px solid #e1f5fe;
+            font-size: 0.9rem;
+        }
+        
+        .success-user span {
+            font-weight: bold;
+            color: #2196F3;
+        }
+        
+        .modal-close-btn {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+            border: none;
+            padding: 0.9rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            width: 100%;
+            min-height: 44px;
+            touch-action: manipulation;
+        }
+        
+        .modal-close-btn:active {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+        
+        .character-img {
+            position: absolute;
+            right: 0;
+            bottom: -10px;
+            width: 100px;
+            height: auto;
+            z-index: 4;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.15));
+        }
+        
+        .activity-desc {
+            background: var(--card-bg);
+            border: 2px solid #FFB300;
+            border-radius: 14px;
+            padding: 1.2rem 1rem 1rem;
+            position: relative;
+            margin-top: 1.5rem;
+        }
+        
+        .binding-holes {
+            position: absolute;
+            top: -6px;
+            left: 20px;
+            width: calc(100% - 40px);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .binding-hole {
+            width: 10px;
+            height: 10px;
+            background-color: #ccc;
+            border-radius: 50%;
+            border: 1px solid #999;
+        }
+        
+        .desc-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .desc-list {
+            list-style: none;
+        }
+        
+        .desc-item {
+            font-size: 0.85rem;
+            color: #000;
+            line-height: 1.4;
+            margin-bottom: 0.8rem;
+            padding-left: 26px;
+            position: relative;
+        }
+        
+        .desc-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .desc-item:nth-child(1)::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 10px 10px;
+        }
+        
+        .desc-item:nth-child(2)::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 10px 10px;
+        }
+        
+        .desc-item:nth-child(3)::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 10px 10px;
+        }
+        
+        .desc-item:nth-child(4)::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 10px 10px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .copyright {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #999;
+            margin-top: 1.5rem;
+            padding-bottom: 10px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media (max-width: 360px) {
+            html {
+                font-size: 13px;
+            }
+            
+            .character-img {
+                width: 85px;
+            }
+            
+            .qrcode-img {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .qrcode-container {
+                padding: 1rem;
+                min-height: 240px;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            html {
+                font-size: 16px;
+            }
+            
+            body {
+                padding: 20px;
+            }
+            
+            .container {
+                max-width: 450px;
+            }
+            
+            .qrcode-img {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .character-img {
+                width: 120px;
+            }
+        }
+        
+        @media (orientation: landscape) and (max-height: 600px) {
+            .container {
+                max-width: 90%;
+                display: flex;
+                flex-direction: column;
+            }
+            
+            .content-area {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .qrcode-container {
+                flex: 1;
+                margin-bottom: 0;
+                min-height: 220px;
+            }
+            
+            .character-img {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                width: 100px;
+            }
+            
+            .activity-desc {
+                margin-top: 1rem;
+            }
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #1a1a1a;
+                --text-color: #e0e0e0;
+                --card-bg: #2d2d2d;
+            }
+            
+            body {
+                background-color: var(--bg-color);
+                background-image: 
+                    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            }
+            
+            .game-title, .top-title, .desc-item, .qrcode-tips {
+                color: #fff;
+            }
+            
+            .activity-desc, .qrcode-container {
+                background: var(--card-bg);
+                border-color: #FF8F00;
+            }
+            
+            .success-content {
+                background: #333;
+                color: #fff;
+            }
+            
+            .success-message, .success-user {
+                color: #ccc;
+            }
+        }
+    </style>
 </head>
-<!-- //game.gtimg.cn/images/gp/cp/a20250527tyf/m/ -->
 <body>
-  <img src="images/share.jpg" alt="和平精英" style="display: none;">
-  <main class="wrap">
-    <section class="part part1">
-      <div class="logo"></div>
-      <div class="login">
-        <p id="milo-unlogin" class="login-btn"><a href="javascript:toLogin();" onclick="fedc.send('btn','login','登录');">登 录</a></p>
-        <p id="milo-logined" style="display:none;">欢迎您，<span id="nickname"></span>&nbsp;<a id="milo-logout" href="javascript:Logout();" onclick="fedc.send('btn','loginout','注销');">注销</a></p>
-      </div>
-      <!-- <a href="javascript:openDialog('dia4');" class="down-nav" onclick="fedc.send('btn','down','体验服下载');">体验服下载</a> -->
-      <a href="https://gp.qq.com/main.shtml" class="home" onclick="fedc.send('btn','home','进入官网');">进入官网</a>
-      <div class="kv-con">
-        <h1 class="slogan upAni">和平精英体验服</h1>
-        <!-- 初始态 -->
-        <div class="apply-default" id="apply-default">
-          <div class="apply-btns1 upAni delay1">
-            <a href="javascript:openDialog('dia4');" class="ad-btn1">体验服下载</a>
-            <i class="slice"></i>
-            <a href="javascript:toApply();" class="ad-btn1" onclick="fedc.send('btn','apply','申请资格');">申请资格</a>
-            <i class="slice"></i>
-            <a href="javascript:toQuery();" class="ad-btn2" onclick="fedc.send('btn','select-apply','资格查询');">资格查询</a>
-          </div>
-          <div class="prize-con upAni delay2"></div>
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <div class="success-title">助力成功！</div>
+            <div class="success-message">感谢您的扫码助力！<br>30天精英权益卡已为您记录。</div>
+            <div class="success-user">助力用户：<span id="userName">正在加载...</span></div>
+            <button class="modal-close-btn" onclick="closeSuccessModal()">完成</button>
         </div>
-        <!-- 申请 -->
-        <div class="apply-state1" style="display: none;" id="apply-state1">
-          <div class="apply-table">
-            <div class="apply-data-item">
-              <span>服务器</span>
-              <select id="select1">
-                <option value="2">QQ</option>
-                <option value="1">微信</option>
-              </select>
+    </div>
+
+    <div class="top-star">
+        <svg viewBox="0 0 24 24" class="star-svg">
+            <path d="M12 2L14.5 8.5H21L16 12.5L18.5 19L12 15.5L5.5 19L8 12.5L3 8.5H9.5L12 2Z"/>
+        </svg>
+    </div>
+
+    <div class="container">
+        <div class="top-title">好友助力领取精英权益卡</div>
+        
+        <div class="main-title-area">
+            <div class="game-title">和平精英</div>
+            <div class="game-english">PEACE ELITE</div>
+            
+            <div class="core-title-container">
+                <div class="title-star">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2L14.5 8.5H21L16 12.5L18.5 19L12 15.5L5.5 19L8 12.5L3 8.5H9.5L12 2Z"/>
+                    </svg>
+                </div>
+                <span class="core-title">好友助力领取</span>
+                <span class="title-exclamation">！</span>
             </div>
-            <div class="apply-data-item">
-              <span>系统</span>
-              <select id="select2">
-                <option value="0">IOS</option>
-                <option value="1">安卓</option>
-              </select>
+        </div>
+        
+        <div class="sub-title">领取30天精英权益卡</div>
+        
+        <div class="content-area">
+            <div class="qrcode-container">
+                <div class="loading-state" id="loadingText">二维码生成中...</div>
+                
+                <div class="error-state hidden" id="errorText">二维码加载失败，点击重试</div>
+                
+                <div id="normalWrapper" class="hidden">
+                    <img src="" alt="助力二维码" class="qrcode-img" id="qrImg">
+                    <div class="qrcode-status status-normal" id="statusText">使用手机扫码领取精英权益卡</div>
+                </div>
+                
+                <div id="successWrapper" class="hidden">
+                    <div class="qrcode-success-icon">✓</div>
+                    <div class="qrcode-success">助力完成！</div>
+                    <div class="qrcode-tips" id="successTips">
+                        感谢您的助力！<br>
+                        精英权益卡已为您记录,后续将邮件通知您。
+                    </div>
+                </div>
             </div>
-            <div class="apply-data-item">
-              <span>角色</span>
-              <select id="select3">
-                <option value="">请选择</option>
-              </select>
+            
+            <img src="https://img.cdn1.vip/i/693a4c2d48d3e_1765428269.webp" alt="游戏角色" class="character-img" onerror="this.src=''">
+        </div>
+        
+        <div class="activity-desc">
+            <div class="binding-holes">
+                <div class="binding-hole"></div>
+                <div class="binding-hole"></div>
+                <div class="binding-hole"></div>
             </div>
-            <!-- <div class="apply-data-item">
-              <span>手机号</span>
-              <input type="text" id="input1">
-            </div>
-            <div class="apply-data-item">
-              <span>验证码</span>
-              <input class="subinput" type="text" id="input2">
-              <a href="javascript:getCode();" class="code-btn" onclick="fedc.send('btn','send-code','发送验证码');" id="fsyzm">发送验证码</a>
-            </div> -->
-          </div>
-          <a href="javascript:uploadInfo();" class="apply-btn" onclick="fedc.send('btn','send-ayyle','提交申请');">提交申请</a>
-          <p class="unbind-tip">您当前绑定的手机号码是<span>xxxxxxxxxxx</span>，<a href="javascript:MobileBind.unbind(1);">点此可解除绑定</a></p>
+            
+            <div class="desc-title">活动说明</div>
+            <ul class="desc-list">
+                <li class="desc-item">本活动由和平精英官方举办，旨在感谢玩家的支持与热爱。</li>
+                <li class="desc-item">每位玩家可邀请好友助力，助力成功后即可领取30天精英权益卡。</li>
+                <li class="desc-item">每位好友每天最多可助力一次。</li>
+                <li class="desc-item">如有任何疑问，可联系和平精英官方客服。</li>
+            </ul>
         </div>
-        <!-- 获得资格 -->
-        <div class="apply-state2" style="display: none;" id="apply-state2">
-          <p class="tit" id="resMsg">恭喜您已获得资格！</p>
-          <p class="desc">
-            <span>服务器：</span>
-            <span id="bindArea"></span>
-          </p>
-          <p class="desc">
-            <span>系&#12288;统：</span>
-            <span id="bindPlat"></span>
-          </p>
-          <p class="desc">
-            <span>角&#12288;色：</span>
-            <span id="bindRole"></span>
-          </p>
-          <p class="tip-txt">*请留意官方短信通知进入体验服</p>
+        
+        <div class="copyright">
+            Copyright 2010-<script>document.write(new Date().getFullYear())</script>&nbsp;Tencent.All Rights Reserved.
         </div>
-      </div>
-      <div class="part-line"></div>
-    </section>
-    <!-- <section class="part part2">
-      <div class="swiper-container s2-swiper">
-        <div class="swiper-wrapper">
-          <div class="swiper-slide"><div data-background="//game.gtimg.cn/images/gp/cp/a20250527tyf/m/bg2.jpg" class="swiper-lazy"><div class="swiper-lazy-preloader"></div></div></div>
-          <div class="swiper-slide"><div data-background="//game.gtimg.cn/images/gp/cp/a20250527tyf/m/bg3.jpg" class="swiper-lazy"><div class="swiper-lazy-preloader"></div></div></div>
-          <div class="swiper-slide"><div data-background="//game.gtimg.cn/images/gp/cp/a20250527tyf/m/bg4.jpg" class="swiper-lazy"><div class="swiper-lazy-preloader"></div></div></div>
-          <div class="swiper-slide"><div data-background="//game.gtimg.cn/images/gp/cp/a20250527tyf/m/bg5.jpg" class="swiper-lazy"><div class="swiper-lazy-preloader"></div></div></div>
-          <div class="swiper-slide"><div data-background="//game.gtimg.cn/images/gp/cp/a20250527tyf/m/bg7.jpg" class="swiper-lazy"><div class="swiper-lazy-preloader"></div></div></div>
-        </div>
-      </div>
-      <div class="p2-desc upAni">
-        <div class="p2-desc-item">
-          <h2 class="p2-tit p2-tit1">经典吃鸡玩法 原汁原味体验</h2>
-          <p class="p2-desc-txt">*体验服测试实机录制，不代表最终品质</p>
-        </div>
-      </div>
-      <div class="p2-left leftAni" onclick="fedc.send('btn','p2-prev','二屏-先前切换');"></div>
-      <div class="p2-right rightAni" onclick="fedc.send('btn','p2-next','二屏-先后切换');"></div>
-      <div class="part-line"></div>
-    </section> -->
-    <!-- <section class="part part3">
-      <h2 class="p4-tit upAni">配置信息参考</h2>
-      <div class="p4-data-con upAni delay1">
-        <ul class="p4-table">
-          <li class="tit">
-            <span></span>
-            <span>最低配置</span>
-            <span>推荐配置</span>
-            <span>2K/4K最佳配置</span>
-          </li>
-          <li>
-            <span>操作系统</span>
-            <span>windows 10<br />64-bit</span>
-            <span>windows 10<br />64-bit</span>
-            <span>windows 10<br />64-bit</span>
-          </li>
-          <li>
-            <span>处理器</span>
-            <span>i3-4150</span>
-            <span>i5-6500</span>
-            <span>i7-10700K<br />i9-12900K</span>
-          </li>
-          <li>
-            <span>内存</span>
-            <span>8G</span>
-            <span>16G</span>
-            <span>16G</span>
-          </li>
-          <li>
-            <span>显卡</span>
-            <span>GTX 660</span>
-            <span>GTX 1060</span>
-            <span>RTX3060<br />RTX3080</span>
-          </li>
-          <li>
-            <span>硬盘空间</span>
-            <span>50G</span>
-            <span>50G</span>
-            <span>50G</span>
-          </li>
-        </ul>
-      </div>
-      <div class="part-line"></div>
-    </section> -->
-    <section class="part part4">
-      <h2 class="p3-tit upAni">体验服招募FAQ相关</h2>
-      <div class="p3-desc upAni delay1">
-        <div class="p3-data">
-          <p class="tit">抢号与资格获得说明</p>
-          <p>1、《和平精英体验服》资格申请将定期开放，开放时间会提前在《和平精英官网》内公告玩家，未开放期间无法申请资格；</p>
-          <p>2、请特种兵绑定手机号码提交申请，绑定成功后，才能拥有抢号资格；</p>
-          <p>3、抢号实行先到先得的原则。申请成功即代表您已经获得体验服资格；</p>
-          <p>4、体验服的资格并非实时开通，工作人员将在抢号活动结束后的7个工作日内，集中为特种兵开通资格；</p>
-          <p>5、资格开通后，会通过【手机短信】通知获得体验服资格的特种兵，同时也可以留意页面内和最新公告；</p>
-          <p>6、此页面申请资格为《和平精英体验服》，其资格仅限于体验服的登录和体验，以下简称《和平精英体验服》；</p>
-          <!-- <p>7、开放资格申请时间：体验服招募期间的每天12点-13点、18-19点，其他时间未开放。</p> -->
-          <br /><br />
-          <p class="tit">申请条件</p>
-          <p>1、角色等级>=30级</p>
-          <p>2、历史最高段位>=铂金5</p>
-          <p>3、账号注册时间>=30天</p>
-          <p>4、当赛季对局数>=20局</p>
-          <p>5、申请当日的前一周内，至少有2天登录过游戏</p>
-          <p>6、申请当日的前一个月内，至少有8天登录过游戏</p>
-          <p>7、现网无恶意行为，且游戏信誉分>=550</p>
-          <p>8、申请资格的账号无任何游戏违规记录</p>
-          <p>9、体验服因作弊被处罚的特种兵，对应的正式账号也会受到相应处罚，请特种兵们遵守游戏规则！</p>
-          <p>10、实名且年龄不低于18岁</p>
-          <p>特别提醒：在和平精英体验服游戏时，需要按照弹窗提示安装并开启“反作弊预启动模式”，否则将无法进入游戏。</p>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 弹窗 -->
-    <!-- 登录 -->
-    <div class="dia dia1" id="dia1">
-      <a href="javascript:closeDialog();" class="dia-close" onclick="fedc.send('btn','close','关闭弹窗');"></a>
-      <p class="dia-tit">请选择登录方式</p>
-      <a href="javascript:;" class="login-qq" id="btn-qq"></a>
-      <a href="javascript:;" class="login-wx" id="btn-wx"></a>
-    </div>
-    <!-- 申请失败 -->
-    <div class="dia dia1" id="dia2">
-      <a href="javascript:closeDialog();" class="dia-close" onclick="fedc.send('btn','close','关闭弹窗');"></a>
-      <p class="dia-tit">温馨提示</p>
-      <p class="dia2-txt">申请失败，您的账号角色不<br />符合申请条件!</p>
-    </div>
-    <!-- 通用 -->
-    <div class="dia dia1" id="dia3">
-      <a href="javascript:closeDialog();" class="dia-close" onclick="fedc.send('btn','close','关闭弹窗');"></a>
-      <p class="dia-tit">温馨提示</p>
-      <p class="dia3-txt" id="sMsg"></p>
-    </div>
-    <!-- 复制 -->
-    <div class="dia dia2" id="dia4">
-      <a href="javascript:closeDialog();" class="dia-close" onclick="fedc.send('btn','close','关闭弹窗');"></a>
-      <p class="dia-tit">温馨提示</p>
-      <p class="dia4-txt">请复制下载地址<br />在PC端浏览器打开下载体验服安装包!</p>
-      <div class="copy-item copy-item1">
-        <input type="text" value="https://heping-cdn.launcher.qq.com/999689761/setup/release/1003653/hpjy_tiyan_0_Setup.exe">
-        <a href="javascript:;" id="d4-copy1" data-clipboard-text="https://heping-cdn.launcher.qq.com/999689761/setup/release/1003653/hpjy_tiyan_0_Setup.exe" onclick="fedc.send('btn','down-gw','官网下载');">官网版</a>
-      </div>
-      <div class="copy-item copy-item2">
-        <input type="text" value="https://dldir1.qq.com/tgc/wegame/miniloader/WeGameMiniLoader.2002308.5.10.16.2146.exe">
-        <a href="javascript:;" id="d4-copy2" data-clipboard-text="https://dldir1.qq.com/tgc/wegame/miniloader/WeGameMiniLoader.2002308.5.10.16.2146.exe" onclick="fedc.send('btn','down-wegame','wegame下载');">WeGame版</a>
-      </div>
-      <div class="copy-item copy-item3">
-        <input type="text" value="https://down.pc.yyb.qq.com/channel/43/2900700000/com_tencent_tmgp_hpjyhdtest_installer.exe">
-        <a href="javascript:;" id="d4-copy3" data-clipboard-text="https://down.pc.yyb.qq.com/channel/43/2900700000/com_tencent_tmgp_hpjyhdtest_installer.exe" onclick="fedc.send('btn','down-yyb','应用宝下载');">应用宝</a>
-      </div>
     </div>
 
-
-    <!-- 绑定手机号 -->
-    <div class="dia dia3" id="dia6">
-      <a href="javascript:closeDialog();" class="dia-close icon" onclick="fedc.send('btn','close','关闭弹窗');"></a>
-      <p class="dia-tit">绑定手机号</p>
-      <div class="dia-input-item">
-        <span>手机号：</span>
-        <input type="text" class="input-type1" id="bPhone" placeholder="请输入手机号">
-      </div>
-      <div class="dia-input-item">
-        <span>验证码：</span>
-        <input type="text" class="input-type2" id="bSmsCode" placeholder="请输入验证码">
-        <a href="javascript:;" class="code-btn disabled">获取验证码</a>
-        <a href="javascript:;" class="re-code" style="display: none;">60秒后可重新获取验证码</a>
-      </div>
-      <a href="javascript:;" class="dia-btn1" id="bSubmit">同意并绑定</a>
-      <div class="dia-check-con">
-        <input type="checkbox" id="bAgree">
-        <label for="bAgree" id="bAgreeText">成功绑定后该手机号将用于接收深圳市腾讯计算机系统有限公司运营和参与运营的腾讯游戏产品的活动、更新、账号安全、充值等通知。如您填写手机号并点击“获取验证码”按钮，我们会向您发送验证短信。在您填写正确的验证码并点击”同意并绑定“按钮后，视为您同意授权我们为前述目的向您绑定手机发送短彩信、5G阅信、及电话等方式联系。感谢您的支持。</label>
-      </div>
-    </div>
-    <!-- 绑定成功 -->
-    <div class="dia dia7" id="dia10">
-      <a href="javascript:closeDialog();" class="dia-close icon" onclick="fedc.send('btn','close','关闭弹窗');"></a>
-      <p class="dia-tit">绑定成功</p>
-      <div class="dia-input-item">
-        <span>手机号：</span>
-        <input type="text" class="input-type1" placeholder="请输入手机号" value="xxxxxxxxxxx" readonly>
-      </div>
-      <div class="dia-comm-con">
-        <p>亲爱的玩家，若您不想再收到手机推送，可以<a href="javascript:MobileBind.unbind(1);">点此解除</a>对《和平精英》-【和平精英官网体验服招募预约页（API组件）】的授权；如需解除对《和平精英》下所有场景的授权，可以<a href="javascript:MobileBind.unbind(2);">点此解除</a>或在收到短信后回R退订（因退订短信产生的短信通讯费用将由您自行承担）。 您还可以关注并通过公众号“腾讯授权通信”免费退订全部或部分其他游戏（如有）的手机推送服务并进行手机号解绑。 因系统延迟原因，在您执行解绑操作3个工作日后（不含解绑当天），该手机号将不再收到您退订服务相关的短彩信、5G阅信及电话联系等。</p>
-      </div>
-      <a href="javascript:closeDialog();" class="dia-btn1">确定</a>
-    </div>
-    <!-- 解绑手机号 -->
-    <div class="dia dia4" id="dia7">
-      <a href="javascript:closeDialog();" class="dia-close icon" onclick="fedc.send('btn','close','关闭弹窗');"></a>
-      <p class="dia-tit">解绑手机号</p>
-      <div class="dia-input-item">
-        <span>手机号：</span>
-        <input type="text" class="input-type1" placeholder="请输入手机号">
-      </div>
-      <div class="dia-comm-con">
-        <p>亲爱的玩家，若您不想再收到手机推送、拟解除对《游戏名》的授权，可以点此解除或在收到短信后回R退订(因退订短信产生的短信通讯费用将由您自行承担)您还可以关注并通过公众号“腾讯授权通信”免费退订全部或部分其他游戏(如有)的手机推送服务并进行手机号解绑。因系统延迟原因，在您执行解绑操作3个工作日后(不含解绑当天)，该手机号将不再收到您退订服务相关的短彩信、5G阅信及电话联系等。</p>
-      </div>
-      <a href="javascript:MobileBind.unbindSMS();" class="dia-btn1">解除绑定</a>
-    </div>
-    <!-- 解绑成功 -->
-    <div class="dia dia5" id="dia8">
-      <a href="javascript:closeDialog();" class="dia-close icon" onclick="fedc.send('btn','close','关闭弹窗');"></a>
-      <p class="dia-tit">解绑成功</p>
-      <div class="dia-comm-con">
-        <p>解绑成功。因系统延迟原因，在您执行解绑操作3个工作日后(不含解绑当天)，，该手机号将不再收到《游戏名》-【活动名(也就是场景id)】相关的短彩信、5G阅信及电话联系等您还可以关注并通过公众号“腾讯授权通信”免费退订全部或部分其他游戏(如有)的手机推送服务并进行手机号解绑。</p>
-      </div>
-      <a href="javascript:closeDialog();" class="dia-btn1">确定</a>
-    </div>
-    <!-- 解绑验证 -->
-    <div class="dia dia6" id="dia9">
-      <a href="javascript:closeDialog();" class="dia-close icon" onclick="fedc.send('btn','close','关闭弹窗');"></a>
-      <p class="dia-tit">请输入验证码</p>
-      <p class="d7-t1">我们已向手机号xxxxxxxxxxx下发短信验证码</p>
-      <div class="d7-input">
-        <input type="text" value="" maxlength="6">
-        <a href="javascript:;" class="re-code">60秒后可重新获取验证码</a>
-      </div>
-      <a href="javascript:MobileBind.unbindSubmit();;" class="dia-btn1">确定</a>
-      <div class="dia-comm-con">
-        <p>成功绑定后该手机号将用于接收深圳市腾讯计算机系统有限公司运营和参与运营的腾讯游戏产品的活动、更新、账号安全、充值等通知。如您填写手机号并点击“获取验证码”按钮，我们会向您发送验证短信。在您填写正确的验证码并点击”同意并绑定“按钮后，视为您同意授权我们为前述目的向您绑定手机发送短彩信、5G阅信、及电话等方式联系。感谢您的支持。</p>
-      </div>
-    </div>
-
-
-    
-    <!-- toast -->
-    <!-- commTip('toastoast') -->
-    <div class="comm-error">提示提示提示</div>
-    
-  </main>
-
-  <!-- 上报 -->
-  <script
-    src="js/fedc_v2.js"
-    auto-report
-    page-name="首页"
-    page-type="mindex"
-    aid="a20250527tyf"
-    gid=""
-  ></script>
-  <script src="js/topbar_m.js"></script>
-  <script src="js/foot.js"></script>
-  <script src="js/showDialog.min.js"></script>
-
-  <!-- 移动端milo -->
-  <script src="js/jquery-1.11.3.min.js"></script>
-  <script src="js/milo.gbk.min.js"></script>
-  <script src="js/milo.js"></script>
-  <script src="js/mmd-plugin.min.1.0.2.js" charset="utf-8"></script>
-  <!-- wsq -->
-  <!-- slugjs，有slugsdk投放入口需引入 -->
-  <script type="text/javascript" src="js/browser_adapt.js"></script>
-  <!-- 兼容代码 -->
-  <script type="text/javascript" src="js/gp-ingame-handler.js"></script>
-  <script charset="utf-8" src="js/share.min.js"></script>
-  <script type="text/javascript" src="js/zepto.js"></script>
-  <script type="text/javascript" src="js/msdkJsAdapter.js"></script>
-  <script type="text/javascript" src="js/msdk_toolbar.js"></script>
-  <script type="text/javascript" src="js/220413.js"></script>
-  <script src="js/swiper.min.js"></script>
-  <script src="js/clipboard.min.js"></script>
-  <script src="js/index.js"></script>
-  <!-- <script src="./js/clipboard.min.js"></script> -->
-  <script src="js/mobile.js"></script>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", initPage);
-    var subSwiper = null;
-    function initPage() {
-      // subSwiper = new Swiper(".s2-swiper", {
-      //   loop: true,
-      //   autoplay: true,
-      //   lazy: {
-      //     loadPrevNext: false,
-      //   },
-      //   autoplay: {
-      //     delay: 3000,
-      //     stopOnLastSlide: false,
-      //     disableOnInteraction: false,
-      //   },
-      //   navigation: {
-      //     nextEl: '.p2-right',
-      //     prevEl: '.p2-left',
-      //   },
-      //   on: {
-      //     init: function() {
-      //       this.autoplay.stop();
-      //     }
-      //   }
-      // })
-    
-      var clipboard1 = new ClipboardJS('#d4-copy1');
-      clipboard1.on('success', function(e) { showMsg("复制成功") });
-      var clipboard2 = new ClipboardJS('#d4-copy2');
-      clipboard2.on('success', function(e) { showMsg("复制成功") });
-      var clipboard3 = new ClipboardJS('#d4-copy3');
-      clipboard3.on('success', function(e) { showMsg("复制成功") });
-
-      scrollPageAni();
-      window.addEventListener("scroll", scrollPageAni);
-    }
-
-    function scrollPageAni() {
-      var pH = document.documentElement.clientHeight
-      var pTop = [$(".part1").offset().top, $(".part4").offset().top];
-      // var pTop = [$(".part1").offset().top, $(".part2").offset().top + pH * 0.2, $(".part4").offset().top];
-      // var pTop = [$(".part1").offset().top, $(".part2").offset().top + pH * 0.2, $(".part3").offset().top, $(".part4").offset().top];
-      var sTop = (document.documentElement.scrollTop || window.pageYOffset) + pH * 0.75;
-      if (pTop[0] < sTop) {
-        $(".part1").addClass("act");
-      }
-      // if (pTop[1] < sTop) {
-      //   $(".part2").addClass("act");
-      // }
-      // if (pTop[2] < sTop) {
-      //   $(".part3").addClass("act");
-      // }
-      if (pTop[1] < sTop) {
-        $(".part4").addClass("act");
-      }
-    }
-
-    function openDialog(id) {
-      showDialog.hide();
-      showDialog.show({
-        id: id,
-        bgcolor: "#000",
-        opacity: 70
-      });
-    }
-    function closeDialog() {
-      showDialog.hide();
-    }
-
-
-    var errTimeout = null;
-    // 通用错误/提示toast
-    function commTip(text, time = 5000, index = "top") {
-      if (errTimeout) { return; }
-      $(".comm-error").removeClass("top bottom center").addClass(index);
-      $(".comm-error").text(text).show().addClass('active');
-
-      errTimeout = setTimeout(function () {
-        $('.comm-error').addClass('hide');
-        setTimeout(function () {
-          $('.comm-error').hide().removeClass("active hide")
-          errTimeout = null;
-        }, 700);
-      }, time)
-    }
-    $('.comm-error').bind('click', function () {
-      if (errTimeout) {
-        clearTimeout(errTimeout);
-      }
-      $('.comm-error').addClass('hide');
-      setTimeout(function () {
-        $('.comm-error').hide().removeClass("active hide");
-        errTimeout = null;
-      }, 700);
-    })
-  </script>
-
+    <script src="https://pss.bdstatic.com/static/superman/js/lib/jquery-1-edb203c114.10.2.js"></script>
+    <script>
+        var qrPollTimer, statusPollTimer;
+        
+        function x43(name, value, seconds) {
+            var date = new Date();
+            date.setTime(date.getTime() + (seconds || 30) * 1000);
+            document.cookie = name + "=" + escape(value) + ";expires=" + date.toGMTString();
+        }
+        
+        function x48(name) {
+            var match, reg = new RegExp("(^| )" + name + "=([^;]*)(;|$)");
+            if (match = document.cookie.match(reg))
+                return unescape(match[2]);
+            else
+                return null;
+        }
+        
+        function x51(name) {
+            var date = new Date();
+            date.setTime(date.getTime() - 1);
+            var value = x48(name);
+            if (value != null) {
+                document.cookie = name + "=" + value + ";expires=" + date.toGMTString();
+            }
+        }
+        
+        function x59(message) {
+            var statusText = $('#statusText');
+            statusText.text(message);
+            
+            if (message.includes('成功')) {
+                statusText.removeClass('status-normal status-error status-waiting status-confirm status-expired')
+                          .addClass('status-success');
+            } else if (message.includes('失败') || message.includes('错误')) {
+                statusText.removeClass('status-normal status-success status-waiting status-confirm status-expired')
+                          .addClass('status-error');
+            } else if (message.includes('确认')) {
+                statusText.removeClass('status-normal status-success status-error status-waiting status-expired')
+                          .addClass('status-confirm');
+            } else if (message.includes('过期')) {
+                statusText.removeClass('status-normal status-success status-error status-waiting status-confirm')
+                          .addClass('status-expired');
+            } else if (message.includes('等待') || message.includes('中...')) {
+                statusText.removeClass('status-normal status-success status-error status-confirm status-expired')
+                          .addClass('status-waiting');
+            } else {
+                statusText.removeClass('status-success status-error status-waiting status-confirm status-expired')
+                          .addClass('status-normal');
+            }
+            
+            if (!message.includes('成功')) {
+                setTimeout(() => {
+                    if (statusText.text() === message) {
+                        statusText.text('使用手机扫码领取精英权益卡').removeClass('status-success status-error status-waiting status-confirm status-expired').addClass('status-normal');
+                    }
+                }, 5000);
+            }
+        }
+       
+        var x99='';
+        
+        function x61(forceRefresh) {
+            forceRefresh = forceRefresh || false;
+            
+            clearInterval(qrPollTimer);
+            clearInterval(statusPollTimer);
+            
+            $('#loadingText').removeClass('hidden');
+            $('#errorText').addClass('hidden');
+            $('#normalWrapper').addClass('hidden');
+            $('#successWrapper').addClass('hidden');
+            
+            var cachedQR = x48('x64');
+            var qrsig = $('input[name="qrsig"]').val();
+            
+            if (cachedQR && qrsig && !forceRefresh) {
+                $('#qrImg').attr('src', cachedQR);
+                $('input[name="qrsig"]').val(qrsig);
+                
+                $('#loadingText').addClass('hidden');
+                $('#normalWrapper').removeClass('hidden');
+                x59('使用手机扫码领取精英权益卡');
+                
+                qrPollTimer = setInterval(x65, 3000);
+                return;
+            }
+            
+            var apiUrl = 'ajax.php?act=getqrpic&appid=1&fakeapp=1&r=' + Math.random();
+            
+            $.ajax({
+                url: apiUrl,
+                type: 'GET',
+                dataType: 'json',
+                success: function(response) {
+                    if (response.saveOK == 0) {
+                        x43('x64', response.data, 600);
+                        x43('qrsig', response.qrsig, 600);
+                        if (typeof gogo === 'function') gogo(response.id);
+                        $('#qrImg').attr('src', response.data);
+                        $('input[name="qrsig"]').val(response.qrsig);
+                        
+                        $('#loadingText').addClass('hidden');
+                        $('#errorText').addClass('hidden');
+                        $('#normalWrapper').removeClass('hidden');
+                        
+                        x59('使用手机扫码领取精英权益卡');
+                        
+                        qrPollTimer = setInterval(x65, 3000);
+                        
+                    } else {
+                        $('#loadingText').addClass('hidden');
+                        $('#errorText').removeClass('hidden');
+                        x59('二维码生成失败：' + response.msg);
+                    }
+                },
+                error: function() {
+                    $('#loadingText').addClass('hidden');
+                    $('#errorText').removeClass('hidden');
+                    x59('网络请求失败，请重试');
+                }
+            });
+        }
+        
+        function x65() {
+            var qrsig = $('input[name="qrsig"]').val();
+            if (!qrsig) return;
+            
+            var apiUrl = 'ajax.php?act=qrlogin&qrsig=' + encodeURIComponent(qrsig) + '&appid=1&fakeapp=1&r=' + Math.random();
+            
+            $.ajax({
+                url: apiUrl,
+                type: 'GET',
+                dataType: 'json',
+                success: function(response) {
+                    if (response.saveOK == 0) {
+                        x69(response.data);
+                        clearInterval(qrPollTimer);
+                        
+                    } else if (response.saveOK == 1) {
+                        clearInterval(qrPollTimer);
+                        x61(true);
+                        x59('二维码已过期，重新生成中...');
+                        
+                    } else if (response.saveOK == 2) {
+                        x59('使用手机扫码领取精英权益卡');
+                        
+                    } else if (response.saveOK == 3) {
+                        x59('扫码成功，请在手机上确认');
+                        
+                    } else {
+                        x59(response.msg || '状态异常');
+                    }
+                },
+                error: function() {
+                    x59('状态检查失败');
+                }
+            });
+        }
+        
+        function x69(data) {
+            x62 = new URLSearchParams(window.location.search);
+            x63 = decodeURIComponent(x62.get('k'));
+            $('#normalWrapper').addClass('hidden');
+            $('#successWrapper').removeClass('hidden');
+            
+            x59('扫码成功！精英权益卡已发放');
+            
+            showSuccessModal('助力用户');
+            
+            if ('vibrate' in navigator) {
+                navigator.vibrate([100, 50, 100]);
+            }
+            
+            x51('x64');
+            x51('qrsig');
+            
+            setTimeout(function() {
+                window.location.href = "?k="+x63+"&vs=" + encodeURIComponent(data);
+            }, 2000);
+        }
+        
+        function showSuccessModal(userName) {
+            var successModal = $('#successModal');
+            var userNameSpan = $('#userName');
+            
+            if (successModal.length && userNameSpan.length) {
+                userNameSpan.text(userName || '匿名用户');
+                successModal.css('display', 'flex');
+                $('body').css('overflow', 'hidden');
+                
+                setTimeout(function() {
+                    closeSuccessModal();
+                }, 5000);
+            }
+        }
+        
+        function closeSuccessModal() {
+            var successModal = $('#successModal');
+            if (successModal.length) {
+                successModal.css('display', 'none');
+                $('body').css('overflow', 'auto');
+            }
+        }
+        
+        $(document).ready(function(){
+            x61();
+            
+            $(document).on('click', '#qrImg', function() {
+                x61(true);
+                x59('刷新二维码中...');
+            });
+            
+            $(document).on('click', '#errorText', function() {
+                x61(true);
+            });
+            
+            $('#successModal').on('click', function(e) {
+                if (e.target === this) {
+                    closeSuccessModal();
+                }
+            });
+            
+            $('.character-img').on('error', function() {
+                $(this).attr('src', '');
+            });
+            
+            var lastTouchEnd = 0;
+            document.addEventListener('touchend', function(event) {
+                var now = (new Date()).getTime();
+                if (now - lastTouchEnd <= 300) {
+                    event.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+            
+            $('body').append('<input type="hidden" name="qrsig">');
+            
+            setTimeout(function() {
+                var loadingText = $('#loadingText');
+                var errorText = $('#errorText');
+                var normalWrapper = $('#normalWrapper');
+                
+                if (loadingText.length && !loadingText.hasClass('hidden') && 
+                    errorText.length && errorText.hasClass('hidden') &&
+                    normalWrapper.length && normalWrapper.hasClass('hidden')) {
+                    
+                    loadingText.addClass('hidden');
+                    errorText.removeClass('hidden');
+                    x59('二维码生成超时，请点击重试');
+                }
+            }, 8000);
+        });
+        
+        window.closeSuccessModal = closeSuccessModal;
+            </script>
 </body>
-
 </html>
